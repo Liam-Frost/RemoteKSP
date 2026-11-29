@@ -13,7 +13,7 @@
         <ui:TextBox x:Name="ServerAddressBox"
                     Text="{Binding ServerAddress, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"
                     PlaceholderText="{x:Static loc:Strings.X_AddressPlaceholder}" Margin="0,0,0,2"/>
-        <TextBlock Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=ServerAddressBox}"
+        <TextBlock Text="{Binding (Validation.Errors)/ErrorContent, ElementName=ServerAddressBox}"
                    Foreground="#DC2626" FontSize="12" Margin="0,2,0,0"
                    Visibility="{Binding (Validation.HasError), ElementName=ServerAddressBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
         <Border Height="14" Visibility="{Binding (Validation.HasError), ElementName=ServerAddressBox, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
@@ -22,7 +22,7 @@
         <ui:TextBox x:Name="PortBox"
                     Text="{Binding Port, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"
                     PlaceholderText="8443" MaxWidth="120" HorizontalAlignment="Left" Margin="0,0,0,2"/>
-        <TextBlock Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=PortBox}"
+        <TextBlock Text="{Binding (Validation.Errors)/ErrorContent, ElementName=PortBox}"
                    Foreground="#DC2626" FontSize="12" Margin="0,2,0,0"
                    Visibility="{Binding (Validation.HasError), ElementName=PortBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
         <Border Height="14" Visibility="{Binding (Validation.HasError), ElementName=PortBox, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
@@ -40,10 +40,16 @@
             </StackPanel>
         </ui:Card>
 
-        <!-- 配对状态 -->
-        <ui:InfoBar IsOpen="{Binding IsPairing}"
-                    Severity="Informational" IsClosable="False"
-                    Title="{x:Static loc:Strings.X_Pairing}"
-                    Message="{Binding PairingStatus}"/>
+        <!-- 配对状态：由 Phase 推导，失败、超时等结果一直显示到用户修改地址或重试 -->
+        <ui:InfoBar IsOpen="{Binding IsStatusVisible}"
+                    Severity="{Binding StatusSeverity}" IsClosable="False"
+                    Title="{Binding StatusTitle}"
+                    Message="{Binding StatusMessage}"/>
+        <Expander Header="{x:Static loc:Strings.Sync_TechnicalDetail}" Margin="0,8,0,0"
+                  Visibility="{Binding HasErrorDetail, Converter={StaticResource BoolToVisibilityConverter}}">
+            <TextBox Text="{Binding ErrorDetail, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                     FontFamily="Consolas, Cascadia Mono" FontSize="12" MaxHeight="120"
+                     VerticalScrollBarVisibility="Auto"/>
+        </Expander>
     </StackPanel>
 </UserControl>

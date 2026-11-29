@@ -132,6 +132,18 @@ public static class Program
                         scrollViewers.FirstOrDefault()?.ScrollToEnd();
                         await Task.Delay(300);
                     }
+
+                    // 添加服务端对话框：REMOTEKSP_PROBE_PAIR=host:port 时填入地址并配对，截取结束状态
+                    if (Dumper.Find<RemoteKSP.Client.Views.Dialogs.AddServerForm>(window) is { } addForm &&
+                        Environment.GetEnvironmentVariable("REMOTEKSP_PROBE_PAIR") is { Length: > 0 } pair)
+                    {
+                        var vm = (RemoteKSP.Client.ViewModels.AddServerDialogViewModel)addForm.DataContext;
+                        vm.ServerAddress = pair[..pair.LastIndexOf(':')];
+                        vm.Port = pair[(pair.LastIndexOf(':') + 1)..];
+                        var paired = await vm.StartPairingAsync();
+                        Console.WriteLine($"pair: {paired} {vm.Phase} | {vm.StatusTitle} | {vm.StatusMessage}");
+                        await Task.Delay(500);
+                    }
                 }
                 window.UpdateLayout();
                 var tag = $"{side}_{rows}_{(int)window.ActualWidth}x{(int)window.ActualHeight}";

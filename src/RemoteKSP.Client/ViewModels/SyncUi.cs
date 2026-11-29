@@ -1,6 +1,5 @@
 using System;
-using System.Net.Http;
-using System.Text.Json;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using RemoteKSP.Client.Core;
 using RemoteKSP.Shared.Services;
@@ -38,8 +37,7 @@ public static class SyncUi
         }
         catch (Exception ex)
         {
-            var error = ParseSyncError(ex);
-            await ShowSyncErrorAsync(server.ServerName, error, notificationService);
+            await ShowSyncErrorAsync(server, ServerErrors.Describe(ex, server.ServerUrl), notificationService);
             return false;
         }
     }
@@ -66,89 +64,19 @@ public static class SyncUi
             string.Format(Strings.Sync_ServerRemoved, server.ServerName, unbound));
     }
 
-    /// <summary>解析同步异常为结构化错误</summary>
-    private static SyncError ParseSyncError(Exception ex)
+    /// <summary>显示同步失败：结论、原因和处理建议，最后是技术详情</summary>
+    private static Task ShowSyncErrorAsync(ServerEntry server, ServerError error, NotificationService notificationService)
     {
-        var error = new SyncError
+        var fields = new List<DialogField>
         {
-            RawError = ex.ToString()
+            new(Strings.Common_Server, server.ServerName, Monospace: false),
+            new(Strings.Sync_Error, error.Title, Monospace: false),
+            new(Strings.Sync_Explanation, error.Message, Monospace: false)
         };
-
-        if (ex is HttpRequestException httpEx)
-        {
-            error.Type = SyncErrorType.NetworkError;
-            error.Summary = Strings.Sync_CannotConnect;
-            error.Detail = Strings.Sync_CannotConnectDetail;
-            return error;
-        }
-
-        // 尝试解析 HTTP 响应中的 Problem Details
-        var message = ex.Message;
-
-        // 检查是否包含 HTTP 状态码
-        if (message.Contains("503"))
-        {
-            error.HttpStatusCode = 503;
-            error.Type = SyncErrorType.KeySourceNotReady;
-            error.Summary = Strings.Sync_KeySourceNotReady;
-            error.Detail = Strings.Sync_KeySourceNotReadyDetail;
-        }
-        else if (message.Contains("401"))
-        {
-            error.HttpStatusCode = 401;
-            error.Type = SyncErrorType.AuthenticationError;
-            error.Summary = Strings.Sync_AuthFailed;
-            error.Detail = Strings.Sync_AuthFailedDetail;
-        }
-        else if (message.Contains("403"))
-        {
-            error.HttpStatusCode = 403;
-            error.Type = SyncErrorType.AuthenticationError;
-            error.Summary = Strings.Sync_AccessDenied;
-            error.Detail = Strings.Sync_AccessDeniedDetail;
-        }
-        else if (message.Contains("500") || message.Contains("502") || message.Contains("504"))
-        {
-            error.Type = SyncErrorType.ServerError;
-            error.Summary = Strings.Sync_ServerError;
-            error.Detail = Strings.Sync_ServerErrorDetail;
-        }
-        else
-        {
-            error.Type = SyncErrorType.Unknown;
-            error.Summary = Strings.Sync_Failed;
-            error.Detail = ex.Message;
-        }
-
-        return error;
-    }
-
-    /// <summary>显示结构化的同步错误</summary>
-    private static async Task ShowSyncErrorAsync(string serverName, SyncError error, NotificationService notificationService)
-    {
-        var fields = new System.Collections.Generic.List<DialogField>();
-
-        // 第一层：服务端和错误摘要
-        fields.Add(new DialogField(Strings.Common_Server, serverName, Monospace: false));
-        fields.Add(new DialogField(Strings.Sync_Error, error.Summary, Monospace: false));
-
-        // 第二层：具体说明
         if (!string.IsNullOrWhiteSpace(error.Detail))
-        {
-            fields.Add(new DialogField(Strings.Sync_Explanation, error.Detail, Monospace: false));
-        }
+            fields.Add(new DialogField(Strings.Sync_TechnicalDetail, error.Detail, Monospace: true));
 
-        // 第三层：技术详情
-        if (error.HttpStatusCode.HasValue)
-        {
-            fields.Add(new DialogField(Strings.Sync_HttpStatus, error.HttpStatusCode.Value.ToString(), Monospace: true));
-        }
-
-        if (!string.IsNullOrWhiteSpace(error.RawError))
-        {
-            fields.Add(new DialogField(Strings.Sync_TechnicalDetail, error.RawError, Monospace: true));
-        }
-
-        await notificationService.ShowErrorAsync(Strings.Sync_FailedTitle, string.Format(Strings.Sync_FailedMessage, serverName), fields.ToArray());
+        return notificationService.ShowErrorAsync(Strings.Sync_FailedTitle,
+            string.Format(Strings.Sync_FailedMessage, server.ServerName), fields.ToArray());
     }
 }

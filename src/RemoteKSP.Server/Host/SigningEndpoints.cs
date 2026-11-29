@@ -37,7 +37,7 @@ public static class SigningEndpoints
             var status = _keySources.GetStatus();
             return Results.Ok(new
             {
-                service = "RemoteKSP",
+                service = Protocol.ServiceName,
                 version = typeof(SigningEndpoints).Assembly.GetName().Version!.ToString(3),
                 features = new[] { "pairing", "hmac-auth-v2", "test-mode", Protocol.FeatureMultiCert },
                 thumbprint = status.Thumbprint,

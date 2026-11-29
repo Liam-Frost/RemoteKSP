@@ -6,6 +6,8 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using RemoteKSP.Shared;
 
@@ -36,7 +38,11 @@ public sealed class ServerApi : IDisposable
 
     public bool HasCredentials => _clientId != null && _secret != null;
 
-    public ServerApi(string serverUrl, string? clientId = null, string? secret = null, string? pinnedTlsThumbprint = null)
+    /// <summary>请求超时的默认值；配对等交互操作也用它，用户不会对着「正在连接」等很久</summary>
+    public static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(15);
+
+    public ServerApi(string serverUrl, string? clientId = null, string? secret = null, string? pinnedTlsThumbprint = null,
+        TimeSpan? timeout = null)
     {
         if (!Uri.TryCreate(serverUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
             throw new ArgumentException(Strings.Api_HttpsRequired, nameof(serverUrl));
@@ -50,6 +56,9 @@ public sealed class ServerApi : IDisposable
         var handler = new HttpClientHandler
         {
             AllowAutoRedirect = false,
+            // 和 native KSP（WINHTTP_ACCESS_TYPE_NO_PROXY）一致直连：界面里能连通的路径就是签名走的路径，
+            // 不会因为系统或 HTTPS_PROXY 代理而出现「界面正常、签名失败」或反过来
+            UseProxy = false,
             // 服务端用自签名 TLS 证书：配对前靠验证码防中间人，配对后按记录的指纹校验
             ServerCertificateCustomValidationCallback = (_, cert, _, _) =>
             {
@@ -60,7 +69,7 @@ public sealed class ServerApi : IDisposable
                 return !_tlsMismatch;
             }
         };
-        _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
+        _http = new HttpClient(handler) { Timeout = timeout ?? DefaultTimeout };
         // 服务端按这个语言返回错误说明
         _http.DefaultRequestHeaders.AcceptLanguage.ParseAdd(RemoteKSP.Shared.Localization.UiLanguage.Current);
     }
@@ -68,9 +77,63 @@ public sealed class ServerApi : IDisposable
     public static ServerApi For(ServerEntry server) =>
         new(server.ServerUrl, server.ClientId, server.Secret, server.TlsThumbprint);
 
-    public Task<ServerInfo> GetInfoAsync() => Run(async () =>
-        await _http.GetFromJsonAsync<ServerInfo>($"{_serverUrl}/info")
-            ?? throw new InvalidOperationException(Strings.Api_EmptyResponse));
+    /// <summary>
+    /// GET /info（无需认证），同时确认对方确实是 RemoteKSP 服务端：端口被别的程序占用或地址填错时，
+    /// 抛 <see cref="NotRemoteKspException"/> 并说明对方是什么，而不是 JSON 解析错误或 HTTP 405
+    /// </summary>
+    public Task<ServerInfo> GetInfoAsync(CancellationToken cancellationToken = default) => Run(async () =>
+    {
+        using var response = await _http.GetAsync($"{_serverUrl}/info", cancellationToken);
+        var mediaType = response.Content.Headers.ContentType?.MediaType;
+        ServerInfo? info = null;
+        if (response.IsSuccessStatusCode && mediaType?.EndsWith("json", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            try { info = await response.Content.ReadFromJsonAsync<ServerInfo>(cancellationToken); }
+            catch (JsonException) { }
+        }
+        if (info?.Service != Protocol.ServiceName)
+            throw new NotRemoteKspException(Describe(response));
+        return info;
+    });
+
+    /// <summary>POST JSON 并读取 JSON 响应（配对用，不带认证头）</summary>
+    public Task<T> PostJsonAsync<T>(string path, object body, CancellationToken cancellationToken = default) => Run(async () =>
+    {
+        using var response = await _http.PostAsJsonAsync(_serverUrl + path, body, cancellationToken);
+        return await ReadJsonAsync<T>(response, cancellationToken);
+    });
+
+    /// <summary>GET 并读取 JSON 响应（配对状态轮询用，不带认证头）</summary>
+    public Task<T> GetJsonAsync<T>(string path, CancellationToken cancellationToken = default) => Run(async () =>
+    {
+        using var response = await _http.GetAsync(_serverUrl + path, cancellationToken);
+        return await ReadJsonAsync<T>(response, cancellationToken);
+    });
+
+    private static async Task<T> ReadJsonAsync<T>(HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        await EnsureSuccessAsync(response);
+        try
+        {
+            return await response.Content.ReadFromJsonAsync<T>(cancellationToken)
+                ?? throw new NotRemoteKspException(Describe(response));
+        }
+        catch (JsonException)
+        {
+            throw new NotRemoteKspException(Describe(response));
+        }
+    }
+
+    /// <summary>对方响应的特征，用于「不是 RemoteKSP」的说明：状态码、内容类型、Server 头</summary>
+    private static string Describe(HttpResponseMessage response)
+    {
+        var parts = new List<string> { $"HTTP {(int)response.StatusCode}" };
+        if (response.Content.Headers.ContentType?.MediaType is { } type)
+            parts.Add(type);
+        if (response.Headers.Server.ToString() is { Length: > 0 } server)
+            parts.Add(server);
+        return string.Join(", ", parts);
+    }
 
     /// <summary>GET /certs：服务端允许本客户端使用的证书（需要服务端支持 multi-cert）</summary>
     public Task<List<RemoteCertificateInfo>> GetCertificatesAsync() => Run(async () =>
@@ -116,17 +179,27 @@ public sealed class ServerApi : IDisposable
         if (response.IsSuccessStatusCode)
             return;
 
-        var statusCode = response.StatusCode;
-        var error = statusCode switch
-        {
-            HttpStatusCode.Unauthorized => new UnauthorizedException(
-                Strings.Api_Unauthorized),
-            HttpStatusCode.Forbidden => new InvalidOperationException(Strings.Api_Forbidden),
-            HttpStatusCode.NotFound => new InvalidOperationException(Strings.Api_NotFound),
-            _ => new InvalidOperationException($"HTTP {(int)statusCode}: {await response.Content.ReadAsStringAsync()}")
-        };
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+            throw new UnauthorizedException(Strings.Api_Unauthorized);
+        // 只取服务端 Problem Details 里的说明；不把响应正文拼进消息（对方可能返回整页 HTML）
+        throw new ServerHttpException(response.StatusCode, await ReadProblemDetailAsync(response));
+    }
 
-        throw error;
+    /// <summary>RemoteKSP 服务端错误响应（Problem Details）里的 detail；不是 JSON 时返回 null</summary>
+    public static async Task<string?> ReadProblemDetailAsync(HttpResponseMessage response)
+    {
+        if (response.Content.Headers.ContentType?.MediaType?.EndsWith("json", StringComparison.OrdinalIgnoreCase) != true)
+            return null;
+        try
+        {
+            var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+            return problem.ValueKind == JsonValueKind.Object && problem.TryGetProperty("detail", out var detail)
+                && detail.ValueKind == JsonValueKind.String ? detail.GetString() : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     private async Task<T> Run<T>(Func<Task<T>> action)

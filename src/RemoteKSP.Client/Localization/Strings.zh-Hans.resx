@@ -24,9 +24,6 @@
   <data name="Add_PortRange" xml:space="preserve">
     <value>端口必须在 1 到 65535 之间</value>
   </data>
-  <data name="Api_EmptyResponse" xml:space="preserve">
-    <value>服务端返回了空响应</value>
-  </data>
   <data name="Api_Forbidden" xml:space="preserve">
     <value>服务端未授权本客户端使用该证书</value>
   </data>
@@ -80,9 +77,6 @@
   </data>
   <data name="Cert_DefaultName" xml:space="preserve">
     <value>签名证书</value>
-  </data>
-  <data name="Certs_FailedWith" xml:space="preserve">
-    <value>失败：{0}</value>
   </data>
   <data name="Certs_NotPaired" xml:space="preserve">
     <value>请先在「服务端管理」页配对服务端。</value>
@@ -178,6 +172,96 @@
   </data>
   <data name="Diag_Warn" xml:space="preserve">
     <value>⚠ 警告</value>
+  </data>
+  <data name="Err_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Err_CancelledMessage" xml:space="preserve">
+    <value>操作已取消。</value>
+  </data>
+  <data name="Err_ConnectionRefused" xml:space="preserve">
+    <value>连接被拒绝</value>
+  </data>
+  <data name="Err_ConnectionRefusedMessage" xml:space="preserve">
+    <value>{0} 上没有服务在接受连接。请确认服务端的 RemoteKSP 服务正在运行，并且端口与服务端设置中的一致。</value>
+  </data>
+  <data name="Err_Forbidden" xml:space="preserve">
+    <value>访问被拒绝</value>
+  </data>
+  <data name="Err_HostNotFound" xml:space="preserve">
+    <value>找不到服务端主机名</value>
+  </data>
+  <data name="Err_HostNotFoundMessage" xml:space="preserve">
+    <value>无法解析 {0} 中的主机名。请检查拼写，或改用服务端「概览」页上显示的 IP 地址。</value>
+  </data>
+  <data name="Err_InvalidAddress" xml:space="preserve">
+    <value>服务端地址无效</value>
+  </data>
+  <data name="Err_InvalidResponse" xml:space="preserve">
+    <value>无法识别的响应</value>
+  </data>
+  <data name="Err_KeySourceNotReady" xml:space="preserve">
+    <value>签名密钥源尚未就绪</value>
+  </data>
+  <data name="Err_KeySourceNotReadyMessage" xml:space="preserve">
+    <value>服务端的签名密钥尚未配置或加载。请在服务端配置密钥源（证书存储、eToken 或 PFX 文件）。</value>
+  </data>
+  <data name="Err_NotFound" xml:space="preserve">
+    <value>服务端上找不到</value>
+  </data>
+  <data name="Err_NotRemoteKsp" xml:space="preserve">
+    <value>不是 RemoteKSP 服务端</value>
+  </data>
+  <data name="Err_NotRemoteKspDetail" xml:space="preserve">
+    <value>响应不是来自 RemoteKSP（{0}）</value>
+  </data>
+  <data name="Err_NotRemoteKspMessage" xml:space="preserve">
+    <value>{0} 上有服务应答，但它不是 RemoteKSP 服务端。请检查 IP 地址和端口；可以在服务端「概览」页上复制正确的连接地址。</value>
+  </data>
+  <data name="Err_PairingExpired" xml:space="preserve">
+    <value>配对请求已失效</value>
+  </data>
+  <data name="Err_PairingRejected" xml:space="preserve">
+    <value>配对被拒绝</value>
+  </data>
+  <data name="Err_ServerFailure" xml:space="preserve">
+    <value>服务端错误</value>
+  </data>
+  <data name="Err_ServerFailureMessage" xml:space="preserve">
+    <value>服务端无法处理请求（HTTP {0}），请查看服务端的活动日志。</value>
+  </data>
+  <data name="Err_Summary" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Err_TheServer" xml:space="preserve">
+    <value>服务端</value>
+  </data>
+  <data name="Err_Timeout" xml:space="preserve">
+    <value>服务端没有响应</value>
+  </data>
+  <data name="Err_TimeoutMessage" xml:space="preserve">
+    <value>{0} 没有及时响应。可能是电脑已关机、防火墙拦截了这个端口，或者这个地址属于另一台设备。</value>
+  </data>
+  <data name="Err_TlsFailed" xml:space="preserve">
+    <value>安全连接失败</value>
+  </data>
+  <data name="Err_TlsFailedMessage" xml:space="preserve">
+    <value>无法与 {0} 建立 HTTPS 连接。这个端口上的服务可能不是 RemoteKSP，或者有安全软件拦截了连接。</value>
+  </data>
+  <data name="Err_TlsMismatch" xml:space="preserve">
+    <value>服务端证书已变化</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>凭据被拒绝</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>意外错误</value>
+  </data>
+  <data name="Err_Unreachable" xml:space="preserve">
+    <value>无法访问服务端</value>
+  </data>
+  <data name="Err_UnreachableMessage" xml:space="preserve">
+    <value>网络无法到达 {0}。请确认两台电脑都已联网并且可以互相访问。</value>
   </data>
   <data name="Ksp_CheckFailed" xml:space="preserve">
     <value>检查失败</value>
@@ -291,35 +375,23 @@
   <data name="Pair_Expired" xml:space="preserve">
     <value>配对请求已过期或凭据已领取，请重新发起配对。</value>
   </data>
-  <data name="Pair_Failed" xml:space="preserve">
-    <value>无法完成配对。</value>
-  </data>
-  <data name="Pair_FailedTitle" xml:space="preserve">
-    <value>配对失败</value>
-  </data>
-  <data name="Pair_FailedWith" xml:space="preserve">
-    <value>配对失败: {0}</value>
-  </data>
   <data name="Pair_HttpsRequired" xml:space="preserve">
     <value>配对必须使用 HTTPS。</value>
   </data>
   <data name="Pair_NoTlsThumbprint" xml:space="preserve">
     <value>未取得服务端 TLS 证书</value>
   </data>
+  <data name="Pair_Rejected" xml:space="preserve">
+    <value>服务端管理员拒绝了这个配对请求。</value>
+  </data>
   <data name="Pair_Succeeded" xml:space="preserve">
     <value>配对成功</value>
-  </data>
-  <data name="Pair_SucceededFetching" xml:space="preserve">
-    <value>配对成功，正在获取证书...</value>
   </data>
   <data name="Pair_TimedOut" xml:space="preserve">
     <value>配对超时</value>
   </data>
   <data name="Pair_TimedOutMessage" xml:space="preserve">
     <value>服务端未在规定时间内批准配对请求，请重试。</value>
-  </data>
-  <data name="Pair_WaitingAdmin" xml:space="preserve">
-    <value>等待服务端管理员批准...</value>
   </data>
   <data name="Pair_WaitingApproval" xml:space="preserve">
     <value>等待服务端批准...</value>
@@ -338,12 +410,6 @@
   </data>
   <data name="Srv_CertCount" xml:space="preserve">
     <value>{0} 张</value>
-  </data>
-  <data name="Srv_MissingInfo" xml:space="preserve">
-    <value>请输入服务端地址和端口。</value>
-  </data>
-  <data name="Srv_MissingInfoTitle" xml:space="preserve">
-    <value>缺少服务端信息</value>
   </data>
   <data name="Srv_Name" xml:space="preserve">
     <value>名称</value>
@@ -378,6 +444,9 @@
   </data>
   <data name="Srv_RenameTitle" xml:space="preserve">
     <value>重命名服务端</value>
+  </data>
+  <data name="Srv_RetryPairing" xml:space="preserve">
+    <value>重试</value>
   </data>
   <data name="Srv_StartPairing" xml:space="preserve">
     <value>开始配对</value>
@@ -549,26 +618,8 @@
   <data name="Status_Unknown" xml:space="preserve">
     <value>未知</value>
   </data>
-  <data name="Sync_AccessDenied" xml:space="preserve">
-    <value>访问被拒绝</value>
-  </data>
-  <data name="Sync_AccessDeniedDetail" xml:space="preserve">
-    <value>此客户端没有获取证书的权限。</value>
-  </data>
   <data name="Sync_AlreadyLocal" xml:space="preserve">
     <value>{0}（本机已有同一张证书）</value>
-  </data>
-  <data name="Sync_AuthFailed" xml:space="preserve">
-    <value>认证失败</value>
-  </data>
-  <data name="Sync_AuthFailedDetail" xml:space="preserve">
-    <value>配对信息可能已过期，请尝试重新配对服务端。</value>
-  </data>
-  <data name="Sync_CannotConnect" xml:space="preserve">
-    <value>无法连接到服务器</value>
-  </data>
-  <data name="Sync_CannotConnectDetail" xml:space="preserve">
-    <value>请检查服务器地址是否正确，以及服务器是否正在运行。</value>
   </data>
   <data name="Sync_CertThumbprint" xml:space="preserve">
     <value>证书指纹</value>
@@ -587,23 +638,11 @@
   <data name="Sync_Explanation" xml:space="preserve">
     <value>说明</value>
   </data>
-  <data name="Sync_Failed" xml:space="preserve">
-    <value>同步失败</value>
-  </data>
   <data name="Sync_FailedMessage" xml:space="preserve">
     <value>无法从服务端「{0}」同步证书。</value>
   </data>
   <data name="Sync_FailedTitle" xml:space="preserve">
     <value>证书同步失败</value>
-  </data>
-  <data name="Sync_HttpStatus" xml:space="preserve">
-    <value>HTTP 状态</value>
-  </data>
-  <data name="Sync_KeySourceNotReady" xml:space="preserve">
-    <value>签名密钥源尚未就绪</value>
-  </data>
-  <data name="Sync_KeySourceNotReadyDetail" xml:space="preserve">
-    <value>服务端的签名密钥尚未配置或加载。请在服务端配置密钥源（证书存储、eToken 或 PFX 文件）。</value>
   </data>
   <data name="Sync_RejectedMessage" xml:space="preserve">
     <value>服务端「{0}」拒绝了请求，证书没有更新。可能的原因：
@@ -616,12 +655,6 @@
   </data>
   <data name="Sync_RejectedTitle" xml:space="preserve">
     <value>服务端拒绝了本客户端的凭据</value>
-  </data>
-  <data name="Sync_ServerError" xml:space="preserve">
-    <value>服务器错误</value>
-  </data>
-  <data name="Sync_ServerErrorDetail" xml:space="preserve">
-    <value>服务端处理请求时发生错误，请查看服务端日志。</value>
   </data>
   <data name="Sync_ServerRemoved" xml:space="preserve">
     <value>已移除服务端「{0}」，解绑了 {1} 张证书。如需继续使用，请重新配对。</value>
@@ -643,9 +676,6 @@
   </data>
   <data name="Sync_TechnicalDetail" xml:space="preserve">
     <value>技术详情</value>
-  </data>
-  <data name="Test_CannotConnect" xml:space="preserve">
-    <value>无法连接: {0}</value>
   </data>
   <data name="Test_CertGone" xml:space="preserve">
     <value>服务端已没有这张证书，请点击"更新证书"同步</value>
@@ -796,9 +826,6 @@
   </data>
   <data name="X_PairedServers" xml:space="preserve">
     <value>已配对服务端</value>
-  </data>
-  <data name="X_Pairing" xml:space="preserve">
-    <value>正在配对</value>
   </data>
   <data name="X_PathNote" xml:space="preserve">
     <value>生成的命令以 signtool 开头，由执行环境（如 Developer Command Prompt）的 PATH 解析。</value>

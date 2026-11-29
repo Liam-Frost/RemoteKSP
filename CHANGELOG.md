@@ -10,6 +10,23 @@ section here before it is tagged.
 
 ## [Unreleased]
 
+### Fixed
+- Pairing failures no longer disappear: the add-server dialog keeps the result on screen
+  until you change the address or try again, and the button becomes **Try again**.
+  Closing the dialog cancels pairing, so a request approved later is not registered.
+- The client checks that the address really is a RemoteKSP server before pairing. A port
+  taken by another program (for example a web page) is reported as "Not a RemoteKSP
+  server" with what answered, instead of failing silently.
+
+### Changed
+- Server errors are reported by cause (name not found, connection refused, no response,
+  secure connection failed, not RemoteKSP, credentials rejected, …) with what to check,
+  in pairing, certificate updates and diagnostics. Technical details stay available but
+  collapsed, and error dialogs no longer contain the raw response body.
+- The client GUI connects to servers directly, ignoring system and `HTTPS_PROXY` proxy
+  settings, the same way the KSP DLL does when signing. Pairing and diagnostics now
+  test the same network path that signing uses.
+
 ## [2.2.1] - 2026-10-30
 
 ### Added

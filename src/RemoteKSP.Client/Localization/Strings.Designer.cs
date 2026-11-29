@@ -92,15 +92,6 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to The server returned an empty response.
-        /// </summary>
-        public static string Api_EmptyResponse {
-            get {
-                return ResourceManager.GetString("Api_EmptyResponse", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to The server does not allow this client to use this certificate.
         /// </summary>
         public static string Api_Forbidden {
@@ -259,15 +250,6 @@ namespace RemoteKSP.Client.Localization {
         public static string Cert_DefaultName {
             get {
                 return ResourceManager.GetString("Cert_DefaultName", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed: {0}.
-        /// </summary>
-        public static string Certs_FailedWith {
-            get {
-                return ResourceManager.GetString("Certs_FailedWith", resourceCulture);
             }
         }
 
@@ -547,6 +529,276 @@ namespace RemoteKSP.Client.Localization {
         public static string Diag_Warn {
             get {
                 return ResourceManager.GetString("Diag_Warn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled.
+        /// </summary>
+        public static string Err_Cancelled {
+            get {
+                return ResourceManager.GetString("Err_Cancelled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The operation was cancelled..
+        /// </summary>
+        public static string Err_CancelledMessage {
+            get {
+                return ResourceManager.GetString("Err_CancelledMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connection refused.
+        /// </summary>
+        public static string Err_ConnectionRefused {
+            get {
+                return ResourceManager.GetString("Err_ConnectionRefused", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing is accepting connections at {0}. Check that the RemoteKSP service is running on the serve....
+        /// </summary>
+        public static string Err_ConnectionRefusedMessage {
+            get {
+                return ResourceManager.GetString("Err_ConnectionRefusedMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Access denied.
+        /// </summary>
+        public static string Err_Forbidden {
+            get {
+                return ResourceManager.GetString("Err_Forbidden", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Server name not found.
+        /// </summary>
+        public static string Err_HostNotFound {
+            get {
+                return ResourceManager.GetString("Err_HostNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The name in {0} could not be resolved. Check the spelling, or use the IP address shown on the ser....
+        /// </summary>
+        public static string Err_HostNotFoundMessage {
+            get {
+                return ResourceManager.GetString("Err_HostNotFoundMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid server address.
+        /// </summary>
+        public static string Err_InvalidAddress {
+            get {
+                return ResourceManager.GetString("Err_InvalidAddress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to unrecognized response.
+        /// </summary>
+        public static string Err_InvalidResponse {
+            get {
+                return ResourceManager.GetString("Err_InvalidResponse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The signing key source is not ready.
+        /// </summary>
+        public static string Err_KeySourceNotReady {
+            get {
+                return ResourceManager.GetString("Err_KeySourceNotReady", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The server's signing keys are not configured or loaded yet. Configure a key source on the server ....
+        /// </summary>
+        public static string Err_KeySourceNotReadyMessage {
+            get {
+                return ResourceManager.GetString("Err_KeySourceNotReadyMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Not found on the server.
+        /// </summary>
+        public static string Err_NotFound {
+            get {
+                return ResourceManager.GetString("Err_NotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Not a RemoteKSP server.
+        /// </summary>
+        public static string Err_NotRemoteKsp {
+            get {
+                return ResourceManager.GetString("Err_NotRemoteKsp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The response did not come from RemoteKSP ({0}).
+        /// </summary>
+        public static string Err_NotRemoteKspDetail {
+            get {
+                return ResourceManager.GetString("Err_NotRemoteKspDetail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A service answered at {0}, but it is not a RemoteKSP server. Check the IP address and port; you c....
+        /// </summary>
+        public static string Err_NotRemoteKspMessage {
+            get {
+                return ResourceManager.GetString("Err_NotRemoteKspMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pairing request expired.
+        /// </summary>
+        public static string Err_PairingExpired {
+            get {
+                return ResourceManager.GetString("Err_PairingExpired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pairing rejected.
+        /// </summary>
+        public static string Err_PairingRejected {
+            get {
+                return ResourceManager.GetString("Err_PairingRejected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Server error.
+        /// </summary>
+        public static string Err_ServerFailure {
+            get {
+                return ResourceManager.GetString("Err_ServerFailure", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The server could not handle the request (HTTP {0}). Check the activity log on the server..
+        /// </summary>
+        public static string Err_ServerFailureMessage {
+            get {
+                return ResourceManager.GetString("Err_ServerFailureMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}.
+        /// </summary>
+        public static string Err_Summary {
+            get {
+                return ResourceManager.GetString("Err_Summary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the server.
+        /// </summary>
+        public static string Err_TheServer {
+            get {
+                return ResourceManager.GetString("Err_TheServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not respond.
+        /// </summary>
+        public static string Err_Timeout {
+            get {
+                return ResourceManager.GetString("Err_Timeout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} did not respond in time. The computer may be off, a firewall may be blocking the port, or the....
+        /// </summary>
+        public static string Err_TimeoutMessage {
+            get {
+                return ResourceManager.GetString("Err_TimeoutMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Secure connection failed.
+        /// </summary>
+        public static string Err_TlsFailed {
+            get {
+                return ResourceManager.GetString("Err_TlsFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not establish HTTPS with {0}. The service on this port may not be RemoteKSP, or security so....
+        /// </summary>
+        public static string Err_TlsFailedMessage {
+            get {
+                return ResourceManager.GetString("Err_TlsFailedMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Server certificate changed.
+        /// </summary>
+        public static string Err_TlsMismatch {
+            get {
+                return ResourceManager.GetString("Err_TlsMismatch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Credentials rejected.
+        /// </summary>
+        public static string Err_Unauthorized {
+            get {
+                return ResourceManager.GetString("Err_Unauthorized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unexpected error.
+        /// </summary>
+        public static string Err_Unexpected {
+            get {
+                return ResourceManager.GetString("Err_Unexpected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Server unreachable.
+        /// </summary>
+        public static string Err_Unreachable {
+            get {
+                return ResourceManager.GetString("Err_Unreachable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The network cannot reach {0}. Check that both computers are connected and can reach each other..
+        /// </summary>
+        public static string Err_UnreachableMessage {
+            get {
+                return ResourceManager.GetString("Err_UnreachableMessage", resourceCulture);
             }
         }
 
@@ -875,33 +1127,6 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Pairing could not be completed..
-        /// </summary>
-        public static string Pair_Failed {
-            get {
-                return ResourceManager.GetString("Pair_Failed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Pairing failed.
-        /// </summary>
-        public static string Pair_FailedTitle {
-            get {
-                return ResourceManager.GetString("Pair_FailedTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Pairing failed: {0}.
-        /// </summary>
-        public static string Pair_FailedWith {
-            get {
-                return ResourceManager.GetString("Pair_FailedWith", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Pairing must use HTTPS..
         /// </summary>
         public static string Pair_HttpsRequired {
@@ -920,20 +1145,20 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The server administrator rejected this pairing request..
+        /// </summary>
+        public static string Pair_Rejected {
+            get {
+                return ResourceManager.GetString("Pair_Rejected", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Paired.
         /// </summary>
         public static string Pair_Succeeded {
             get {
                 return ResourceManager.GetString("Pair_Succeeded", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Paired, getting certificates….
-        /// </summary>
-        public static string Pair_SucceededFetching {
-            get {
-                return ResourceManager.GetString("Pair_SucceededFetching", resourceCulture);
             }
         }
 
@@ -952,15 +1177,6 @@ namespace RemoteKSP.Client.Localization {
         public static string Pair_TimedOutMessage {
             get {
                 return ResourceManager.GetString("Pair_TimedOutMessage", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Waiting for the server administrator to approve….
-        /// </summary>
-        public static string Pair_WaitingAdmin {
-            get {
-                return ResourceManager.GetString("Pair_WaitingAdmin", resourceCulture);
             }
         }
 
@@ -1015,24 +1231,6 @@ namespace RemoteKSP.Client.Localization {
         public static string Srv_CertCount {
             get {
                 return ResourceManager.GetString("Srv_CertCount", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the server address and port..
-        /// </summary>
-        public static string Srv_MissingInfo {
-            get {
-                return ResourceManager.GetString("Srv_MissingInfo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Server information missing.
-        /// </summary>
-        public static string Srv_MissingInfoTitle {
-            get {
-                return ResourceManager.GetString("Srv_MissingInfoTitle", resourceCulture);
             }
         }
 
@@ -1123,6 +1321,15 @@ namespace RemoteKSP.Client.Localization {
         public static string Srv_RenameTitle {
             get {
                 return ResourceManager.GetString("Srv_RenameTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Try again.
+        /// </summary>
+        public static string Srv_RetryPairing {
+            get {
+                return ResourceManager.GetString("Srv_RetryPairing", resourceCulture);
             }
         }
 
@@ -1631,65 +1838,11 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Access denied.
-        /// </summary>
-        public static string Sync_AccessDenied {
-            get {
-                return ResourceManager.GetString("Sync_AccessDenied", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This client is not allowed to get certificates..
-        /// </summary>
-        public static string Sync_AccessDeniedDetail {
-            get {
-                return ResourceManager.GetString("Sync_AccessDeniedDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to {0} (the same certificate is already on this computer).
         /// </summary>
         public static string Sync_AlreadyLocal {
             get {
                 return ResourceManager.GetString("Sync_AlreadyLocal", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Authentication failed.
-        /// </summary>
-        public static string Sync_AuthFailed {
-            get {
-                return ResourceManager.GetString("Sync_AuthFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The pairing may have expired; try pairing the server again..
-        /// </summary>
-        public static string Sync_AuthFailedDetail {
-            get {
-                return ResourceManager.GetString("Sync_AuthFailedDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot connect to the server.
-        /// </summary>
-        public static string Sync_CannotConnect {
-            get {
-                return ResourceManager.GetString("Sync_CannotConnect", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Check that the server address is correct and the server is running..
-        /// </summary>
-        public static string Sync_CannotConnectDetail {
-            get {
-                return ResourceManager.GetString("Sync_CannotConnectDetail", resourceCulture);
             }
         }
 
@@ -1739,15 +1892,6 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Sync failed.
-        /// </summary>
-        public static string Sync_Failed {
-            get {
-                return ResourceManager.GetString("Sync_Failed", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Could not sync certificates from server "{0}"..
         /// </summary>
         public static string Sync_FailedMessage {
@@ -1766,33 +1910,6 @@ namespace RemoteKSP.Client.Localization {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to HTTP status.
-        /// </summary>
-        public static string Sync_HttpStatus {
-            get {
-                return ResourceManager.GetString("Sync_HttpStatus", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The signing key source is not ready.
-        /// </summary>
-        public static string Sync_KeySourceNotReady {
-            get {
-                return ResourceManager.GetString("Sync_KeySourceNotReady", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The server's signing keys are not configured or loaded yet. Configure a key source on the server (ce....
-        /// </summary>
-        public static string Sync_KeySourceNotReadyDetail {
-            get {
-                return ResourceManager.GetString("Sync_KeySourceNotReadyDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Server "{0}" rejected the request, so certificates were not updated. Possible causes:  • The serve....
         /// </summary>
         public static string Sync_RejectedMessage {
@@ -1807,24 +1924,6 @@ namespace RemoteKSP.Client.Localization {
         public static string Sync_RejectedTitle {
             get {
                 return ResourceManager.GetString("Sync_RejectedTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Server error.
-        /// </summary>
-        public static string Sync_ServerError {
-            get {
-                return ResourceManager.GetString("Sync_ServerError", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The server failed to handle the request; check the server log..
-        /// </summary>
-        public static string Sync_ServerErrorDetail {
-            get {
-                return ResourceManager.GetString("Sync_ServerErrorDetail", resourceCulture);
             }
         }
 
@@ -1888,15 +1987,6 @@ namespace RemoteKSP.Client.Localization {
         public static string Sync_TechnicalDetail {
             get {
                 return ResourceManager.GetString("Sync_TechnicalDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot connect: {0}.
-        /// </summary>
-        public static string Test_CannotConnect {
-            get {
-                return ResourceManager.GetString("Test_CannotConnect", resourceCulture);
             }
         }
 
@@ -2347,15 +2437,6 @@ namespace RemoteKSP.Client.Localization {
         public static string X_PairedServers {
             get {
                 return ResourceManager.GetString("X_PairedServers", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Pairing.
-        /// </summary>
-        public static string X_Pairing {
-            get {
-                return ResourceManager.GetString("X_Pairing", resourceCulture);
             }
         }
 
