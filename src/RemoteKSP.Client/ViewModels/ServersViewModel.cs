@@ -26,15 +26,6 @@ public partial class ServersViewModel : ViewModelBase
     [ObservableProperty] private bool _hasServers;
     [ObservableProperty] private bool _isBusy;
 
-    // 添加服务端
-    [ObservableProperty] private string _newServerName = "";
-    [ObservableProperty] private string _serverIp = "";
-    [ObservableProperty] private string _serverPort = "8443";
-    [ObservableProperty] private string _verificationCode = "";
-    [ObservableProperty] private bool _showVerificationCode;
-    [ObservableProperty] private bool _isPairing;
-    [ObservableProperty] private string _pairingStatus = "";
-
     public ServersViewModel(NotificationService notificationService, Wpf.Ui.IContentDialogService contentDialogService)
     {
         _notificationService = notificationService;
@@ -214,8 +205,14 @@ public partial class ServersViewModel : ViewModelBase
         bool pairingSucceeded = false;
         dialog.Closing += async (_, e) =>
         {
-            if (e.Result != Wpf.Ui.Controls.ContentDialogResult.Primary || pairingSucceeded)
+            if (pairingSucceeded)
                 return;
+            if (e.Result != Wpf.Ui.Controls.ContentDialogResult.Primary)
+            {
+                // 关闭对话框即放弃：停止请求和轮询，之后即使管理员批准也不会登记这台服务端
+                vm.Cancel();
+                return;
+            }
 
             // Keep the dialog open while pairing
             e.Cancel = true;
@@ -230,6 +227,8 @@ public partial class ServersViewModel : ViewModelBase
             }
             else
             {
+                // 失败原因留在对话框里，按钮改为重试
+                dialog.PrimaryButtonText = Strings.Srv_RetryPairing;
                 dialog.IsPrimaryButtonEnabled = true;
             }
         };
@@ -257,76 +256,6 @@ public partial class ServersViewModel : ViewModelBase
                     IsBusy = false;
                 }
             }
-        }
-    }
-
-    [RelayCommand]
-    private async Task StartPairingAsync()
-    {
-        if (string.IsNullOrWhiteSpace(ServerIp) || string.IsNullOrWhiteSpace(ServerPort))
-        {
-            await _notificationService.ShowWarningAsync(Strings.Srv_MissingInfoTitle, Strings.Srv_MissingInfo);
-            return;
-        }
-
-        var serverUrl = $"https://{ServerIp.Trim()}:{ServerPort.Trim()}";
-        var name = string.IsNullOrWhiteSpace(NewServerName) ? ServerIp.Trim() : NewServerName.Trim();
-
-        IsPairing = true;
-        ShowVerificationCode = false;
-        PairingStatus = Strings.Pair_Connecting;
-
-        try
-        {
-            var client = new PairingClient();
-            var response = await client.StartPairingAsync(serverUrl, Environment.MachineName);
-
-            PairingStatus = Strings.Pair_WaitingAdmin;
-            if (!string.IsNullOrEmpty(client.LastServerTlsThumbprint))
-            {
-                VerificationCode = Shared.Protocol.VerificationCode(
-                    client.LastServerTlsThumbprint, response.ClientNonce, response.ServerNonce);
-                ShowVerificationCode = true;
-            }
-
-            PairingResult? result = null;
-            for (int i = 0; i < 60 && result == null; i++)
-            {
-                await Task.Delay(2000);
-                result = await client.CheckPairingStatusAsync(serverUrl, response.RequestId);
-            }
-
-            if (result == null)
-            {
-                IsPairing = false;
-                await _notificationService.ShowErrorAsync(Strings.Pair_TimedOut, Strings.Pair_TimedOutMessage);
-                return;
-            }
-
-            var server = ServerManager.RegisterServer(serverUrl, name, result.ClientId, result.Secret,
-                client.LastServerTlsThumbprint);
-
-            PairingStatus = Strings.Pair_SucceededFetching;
-            ShowVerificationCode = false;
-            IsPairing = false;
-            NewServerName = "";
-            ServerIp = "";
-            await RefreshAsync();
-            SelectedServer = Servers.FirstOrDefault(s => s.Entry.Id == server.Id);
-
-            await SyncUi.SyncAndReportAsync(server, _notificationService);
-            await RefreshAsync();
-        }
-        catch (Exception ex)
-        {
-            IsPairing = false;
-            await _notificationService.ShowErrorAsync(Strings.Pair_FailedTitle, Strings.Pair_Failed,
-                new DialogField(Strings.Common_ErrorMessage, ex.Message, Monospace: false));
-        }
-        finally
-        {
-            IsPairing = false;
-            ShowVerificationCode = false;
         }
     }
 }

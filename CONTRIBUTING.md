@@ -50,6 +50,11 @@ does not install the KSP and does not touch real keys.
   `tests/SecurityRegression`.
 - Update [docs/SECURITY_DESIGN.md](docs/SECURITY_DESIGN.md) when you change how
   authentication, pairing, key access or network exposure works.
+- Every action the user starts must end in a visible state: success, failure (with the
+  reason), timeout or cancelled. Model it as an explicit state, not as an "in progress"
+  flag that also hides the result.
+- Show server errors through `ServerErrors.Describe` rather than `ex.Message`, so each
+  failure gets a title, a cause with what to check, and collapsed technical details.
 
 ### UI text and translations
 

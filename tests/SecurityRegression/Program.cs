@@ -129,6 +129,7 @@ app.Map("/cert/{thumbprint}", HandleAuthenticated);
 app.Map("/sign/{thumbprint}", HandleAuthenticated);
 app.MapGet("/auth/check", HandleAuthenticated);
 app.MapGet("/redirect", () => Results.Redirect("https://127.0.0.1:1/leak"));
+app.MapGet("/info", () => Results.Ok(new { service = Protocol.ServiceName, version = "0.0.0" }));
 app.MapPost("/pair", () => Results.Ok(new { requestId = "request", serverNonce = "nonce", expiresAt = DateTime.UtcNow.AddMinutes(5) }));
 app.MapGet("/pair/{id}", () => Results.Ok(new { status = "consumed" }));
 async Task HandleAuthenticated(HttpContext context)
@@ -208,12 +209,16 @@ using (var wrong = new ServerApi(address, "regression-client", "synthetic-regres
     catch (Exception ex) when (ex is HttpRequestException || ex is InvalidOperationException) { rejected = true; }
     Check(rejected && received == before, "C# wrong TLS pin rejected before authenticated HTTP request");
 }
-var pairClient = new PairingClient();
-var start = await pairClient.StartPairingAsync(address, "test-machine");
-var consumedRejected = false;
-try { await pairClient.CheckPairingStatusAsync(address, start.RequestId); }
-catch (InvalidOperationException) { consumedRejected = true; }
-Check(consumedRejected, "pairing client reports consumed credentials instead of polling indefinitely");
+using (var pairClient = new PairingClient(address))
+{
+    var start = await pairClient.StartPairingAsync("test-machine");
+    Check(pairClient.LastServerTlsThumbprint == Protocol.NormalizeThumbprint(certificate.Thumbprint),
+        "pairing client records the TLS thumbprint seen while checking the server");
+    var consumedRejected = false;
+    try { await pairClient.CheckPairingStatusAsync(start.RequestId); }
+    catch (PairingExpiredException) { consumedRejected = true; }
+    Check(consumedRejected, "pairing client reports consumed credentials instead of polling indefinitely");
+}
 await app.StopAsync();
 
 // Exercise the production pairing/authentication routes with an isolated data folder.
@@ -1554,6 +1559,9 @@ Check(UserSessionLauncher.WithRunAsInvoker(["Path=C:\\x", "__COMPAT_LAYER=Elevat
     "pairing notification: the notifier process runs as the user, never elevated");
 
 Console.WriteLine("\n--- Localization ---");
+// 配对和访问服务端的失败：按类别报告，配对对话框停在结束状态并显示原因
+await PairingErrorTests.RunAsync(Check, certificate);
+
 // 每个界面字符串都要有中文翻译，占位符一致；否则 string.Format 会在中文界面上抛异常或丢信息
 foreach (var (name, rm) in new[]
 {

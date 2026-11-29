@@ -17,6 +17,9 @@ public static class Protocol
     public const string HeaderNonce = "X-Request-Nonce";
     public const int MaxClockSkewSeconds = 300;
 
+    /// <summary>/info.service 的值：客户端据此确认对方是 RemoteKSP 服务端，而不是占用同一端口的其他程序</summary>
+    public const string ServiceName = "RemoteKSP";
+
     /// <summary>/info.features 中出现该标记时，服务端支持 GET /certs 多证书接口</summary>
     public const string FeatureMultiCert = "multi-cert";
 

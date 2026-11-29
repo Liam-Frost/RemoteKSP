@@ -12,6 +12,8 @@ Native KSP 在 WinHTTP 的 `SENDING_REQUEST` 通知中读取当前连接的服�
 
 配对客户端、管理客户端和 Native KSP 均禁止自动重定向，防止请求被转发到其他地址。
 
+配对第一步是 `GET /info`：响应必须是 JSON 且 `service` 为 `RemoteKSP`，否则不发送配对请求，并报告端口上应答的是什么（状态码、内容类型、`Server` 头）。这一步只用于识别填错的地址或被占用的端口，不是身份认证；防中间人仍然依靠验证码和指纹固定。管理客户端和 Native KSP 一样直连服务端，不使用系统代理或 `HTTPS_PROXY`。
+
 ## 请求认证 V2
 
 认证头为 `Authorization: RKSP-HMAC-V2 <base64 HMAC-SHA256>`，同时携带 `X-Client-Id`、`X-Timestamp`、`X-Hash-Algorithm` 和 `X-Request-Nonce`。

@@ -20,6 +20,7 @@ public record TestResult(string Name, TestOutcome Outcome, string Message);
 public sealed class ConnectionTester : IDisposable
 {
     private readonly ServerApi _api;
+    private readonly string _serverUrl;
     private readonly string? _thumbprint;
     private readonly bool _isTestCert;
 
@@ -29,6 +30,7 @@ public sealed class ConnectionTester : IDisposable
     public ConnectionTester(ServerEntry server, CertificateBinding? certificate)
     {
         _api = ServerApi.For(server);
+        _serverUrl = server.ServerUrl;
         _thumbprint = certificate?.Thumbprint;
         _isTestCert = certificate?.IsTest == true;
     }
@@ -45,7 +47,7 @@ public sealed class ConnectionTester : IDisposable
         }
         catch (Exception ex)
         {
-            return new TestResult(name, TestOutcome.Fail, string.Format(Strings.Test_CannotConnect, ex.Message));
+            return new TestResult(name, TestOutcome.Fail, ServerErrors.Describe(ex, _serverUrl).Summary);
         }
     }
 
@@ -66,7 +68,7 @@ public sealed class ConnectionTester : IDisposable
         }
         catch (Exception ex)
         {
-            return new TestResult(name, TestOutcome.Fail, ex.Message);
+            return new TestResult(name, TestOutcome.Fail, ServerErrors.Describe(ex, _serverUrl).Summary);
         }
     }
 
@@ -99,7 +101,8 @@ public sealed class ConnectionTester : IDisposable
                         if (code == Protocol.ErrorPinWrong)
                             return new TestResult(name, TestOutcome.Fail, Strings.Test_DisabledWrongPin);
                     }
-                    return new TestResult(name, TestOutcome.Fail, string.Format(Strings.Test_ServerSignFailed, body));
+                    return new TestResult(name, TestOutcome.Fail, string.Format(Strings.Test_ServerSignFailed,
+                        await ServerApi.ReadProblemDetailAsync(response) ?? $"HTTP {(int)response.StatusCode}"));
                 case HttpStatusCode.Forbidden:
                     return new TestResult(name, TestOutcome.Fail, Strings.Test_NotAllowed);
                 case HttpStatusCode.NotFound:
@@ -121,7 +124,7 @@ public sealed class ConnectionTester : IDisposable
         }
         catch (Exception ex)
         {
-            return new TestResult(name, TestOutcome.Fail, ex.Message);
+            return new TestResult(name, TestOutcome.Fail, ServerErrors.Describe(ex, _serverUrl).Summary);
         }
     }
 

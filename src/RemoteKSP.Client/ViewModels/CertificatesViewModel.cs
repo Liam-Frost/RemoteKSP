@@ -106,7 +106,7 @@ public partial class CertificatesViewModel : ViewModelBase
                 catch (Exception ex)
                 {
                     results.Add((false, 0, 0, 0));
-                    errors.Add((server.ServerName, ex.Message));
+                    errors.Add((server.ServerName, ServerErrors.Describe(ex, server.ServerUrl).Summary));
                 }
             }
         }
@@ -133,7 +133,7 @@ public partial class CertificatesViewModel : ViewModelBase
             var fields = new List<DialogField>();
             foreach (var (serverName, error) in errors)
             {
-                fields.Add(new DialogField(serverName, string.Format(Strings.Certs_FailedWith, error), Monospace: false));
+                fields.Add(new DialogField(serverName, error, Monospace: false));
             }
             await _notificationService.ShowWarningAsync(Strings.Certs_PartialSyncTitle,
                 string.Format(Strings.Certs_PartialSync, succeeded, errors.Count),

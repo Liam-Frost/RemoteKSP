@@ -24,9 +24,6 @@
   <data name="Add_PortRange" xml:space="preserve">
     <value>The port must be between 1 and 65535</value>
   </data>
-  <data name="Api_EmptyResponse" xml:space="preserve">
-    <value>The server returned an empty response</value>
-  </data>
   <data name="Api_Forbidden" xml:space="preserve">
     <value>The server does not allow this client to use this certificate</value>
   </data>
@@ -80,9 +77,6 @@
   </data>
   <data name="Cert_DefaultName" xml:space="preserve">
     <value>Signing certificate</value>
-  </data>
-  <data name="Certs_FailedWith" xml:space="preserve">
-    <value>Failed: {0}</value>
   </data>
   <data name="Certs_NotPaired" xml:space="preserve">
     <value>Pair a server on the Servers page first.</value>
@@ -178,6 +172,96 @@ The certificate is deleted from LocalMachine\My and apps can no longer sign with
   </data>
   <data name="Diag_Warn" xml:space="preserve">
     <value>⚠ Warning</value>
+  </data>
+  <data name="Err_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Err_CancelledMessage" xml:space="preserve">
+    <value>The operation was cancelled.</value>
+  </data>
+  <data name="Err_ConnectionRefused" xml:space="preserve">
+    <value>Connection refused</value>
+  </data>
+  <data name="Err_ConnectionRefusedMessage" xml:space="preserve">
+    <value>Nothing is accepting connections at {0}. Check that the RemoteKSP service is running on the server and that the port matches the one in the server's settings.</value>
+  </data>
+  <data name="Err_Forbidden" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Err_HostNotFound" xml:space="preserve">
+    <value>Server name not found</value>
+  </data>
+  <data name="Err_HostNotFoundMessage" xml:space="preserve">
+    <value>The name in {0} could not be resolved. Check the spelling, or use the IP address shown on the server's Overview page.</value>
+  </data>
+  <data name="Err_InvalidAddress" xml:space="preserve">
+    <value>Invalid server address</value>
+  </data>
+  <data name="Err_InvalidResponse" xml:space="preserve">
+    <value>unrecognized response</value>
+  </data>
+  <data name="Err_KeySourceNotReady" xml:space="preserve">
+    <value>The signing key source is not ready</value>
+  </data>
+  <data name="Err_KeySourceNotReadyMessage" xml:space="preserve">
+    <value>The server's signing keys are not configured or loaded yet. Configure a key source on the server (certificate store, eToken or PFX file).</value>
+  </data>
+  <data name="Err_NotFound" xml:space="preserve">
+    <value>Not found on the server</value>
+  </data>
+  <data name="Err_NotRemoteKsp" xml:space="preserve">
+    <value>Not a RemoteKSP server</value>
+  </data>
+  <data name="Err_NotRemoteKspDetail" xml:space="preserve">
+    <value>The response did not come from RemoteKSP ({0})</value>
+  </data>
+  <data name="Err_NotRemoteKspMessage" xml:space="preserve">
+    <value>A service answered at {0}, but it is not a RemoteKSP server. Check the IP address and port; you can copy the right connection URL from the server's Overview page.</value>
+  </data>
+  <data name="Err_PairingExpired" xml:space="preserve">
+    <value>Pairing request expired</value>
+  </data>
+  <data name="Err_PairingRejected" xml:space="preserve">
+    <value>Pairing rejected</value>
+  </data>
+  <data name="Err_ServerFailure" xml:space="preserve">
+    <value>Server error</value>
+  </data>
+  <data name="Err_ServerFailureMessage" xml:space="preserve">
+    <value>The server could not handle the request (HTTP {0}). Check the activity log on the server.</value>
+  </data>
+  <data name="Err_Summary" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Err_TheServer" xml:space="preserve">
+    <value>the server</value>
+  </data>
+  <data name="Err_Timeout" xml:space="preserve">
+    <value>The server did not respond</value>
+  </data>
+  <data name="Err_TimeoutMessage" xml:space="preserve">
+    <value>{0} did not respond in time. The computer may be off, a firewall may be blocking the port, or the address may belong to a different device.</value>
+  </data>
+  <data name="Err_TlsFailed" xml:space="preserve">
+    <value>Secure connection failed</value>
+  </data>
+  <data name="Err_TlsFailedMessage" xml:space="preserve">
+    <value>Could not establish HTTPS with {0}. The service on this port may not be RemoteKSP, or security software is intercepting the connection.</value>
+  </data>
+  <data name="Err_TlsMismatch" xml:space="preserve">
+    <value>Server certificate changed</value>
+  </data>
+  <data name="Err_Unauthorized" xml:space="preserve">
+    <value>Credentials rejected</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="Err_Unreachable" xml:space="preserve">
+    <value>Server unreachable</value>
+  </data>
+  <data name="Err_UnreachableMessage" xml:space="preserve">
+    <value>The network cannot reach {0}. Check that both computers are connected and can reach each other.</value>
   </data>
   <data name="Ksp_CheckFailed" xml:space="preserve">
     <value>Check failed</value>
@@ -291,35 +375,23 @@ Remote signing will no longer work.</value>
   <data name="Pair_Expired" xml:space="preserve">
     <value>The pairing request has expired or the credentials were already collected. Start pairing again.</value>
   </data>
-  <data name="Pair_Failed" xml:space="preserve">
-    <value>Pairing could not be completed.</value>
-  </data>
-  <data name="Pair_FailedTitle" xml:space="preserve">
-    <value>Pairing failed</value>
-  </data>
-  <data name="Pair_FailedWith" xml:space="preserve">
-    <value>Pairing failed: {0}</value>
-  </data>
   <data name="Pair_HttpsRequired" xml:space="preserve">
     <value>Pairing must use HTTPS.</value>
   </data>
   <data name="Pair_NoTlsThumbprint" xml:space="preserve">
     <value>Did not get the server TLS certificate</value>
   </data>
+  <data name="Pair_Rejected" xml:space="preserve">
+    <value>The server administrator rejected this pairing request.</value>
+  </data>
   <data name="Pair_Succeeded" xml:space="preserve">
     <value>Paired</value>
-  </data>
-  <data name="Pair_SucceededFetching" xml:space="preserve">
-    <value>Paired, getting certificates…</value>
   </data>
   <data name="Pair_TimedOut" xml:space="preserve">
     <value>Pairing timed out</value>
   </data>
   <data name="Pair_TimedOutMessage" xml:space="preserve">
     <value>The server did not approve the pairing request in time; try again.</value>
-  </data>
-  <data name="Pair_WaitingAdmin" xml:space="preserve">
-    <value>Waiting for the server administrator to approve…</value>
   </data>
   <data name="Pair_WaitingApproval" xml:space="preserve">
     <value>Waiting for the server to approve…</value>
@@ -338,12 +410,6 @@ Remote signing will no longer work.</value>
   </data>
   <data name="Srv_CertCount" xml:space="preserve">
     <value>{0}</value>
-  </data>
-  <data name="Srv_MissingInfo" xml:space="preserve">
-    <value>Enter the server address and port.</value>
-  </data>
-  <data name="Srv_MissingInfoTitle" xml:space="preserve">
-    <value>Server information missing</value>
   </data>
   <data name="Srv_Name" xml:space="preserve">
     <value>Name</value>
@@ -378,6 +444,9 @@ But the server could not be notified (it may be offline), so it still lists this
   </data>
   <data name="Srv_RenameTitle" xml:space="preserve">
     <value>Rename server</value>
+  </data>
+  <data name="Srv_RetryPairing" xml:space="preserve">
+    <value>Try again</value>
   </data>
   <data name="Srv_StartPairing" xml:space="preserve">
     <value>Start pairing</value>
@@ -549,26 +618,8 @@ But the server could not be notified (it may be offline), so it still lists this
   <data name="Status_Unknown" xml:space="preserve">
     <value>Unknown</value>
   </data>
-  <data name="Sync_AccessDenied" xml:space="preserve">
-    <value>Access denied</value>
-  </data>
-  <data name="Sync_AccessDeniedDetail" xml:space="preserve">
-    <value>This client is not allowed to get certificates.</value>
-  </data>
   <data name="Sync_AlreadyLocal" xml:space="preserve">
     <value>{0} (the same certificate is already on this computer)</value>
-  </data>
-  <data name="Sync_AuthFailed" xml:space="preserve">
-    <value>Authentication failed</value>
-  </data>
-  <data name="Sync_AuthFailedDetail" xml:space="preserve">
-    <value>The pairing may have expired; try pairing the server again.</value>
-  </data>
-  <data name="Sync_CannotConnect" xml:space="preserve">
-    <value>Cannot connect to the server</value>
-  </data>
-  <data name="Sync_CannotConnectDetail" xml:space="preserve">
-    <value>Check that the server address is correct and the server is running.</value>
   </data>
   <data name="Sync_CertThumbprint" xml:space="preserve">
     <value>Certificate thumbprint</value>
@@ -587,23 +638,11 @@ A certificate can only be signed by one server. Switch it to "{2}"? Cancel keeps
   <data name="Sync_Explanation" xml:space="preserve">
     <value>Explanation</value>
   </data>
-  <data name="Sync_Failed" xml:space="preserve">
-    <value>Sync failed</value>
-  </data>
   <data name="Sync_FailedMessage" xml:space="preserve">
     <value>Could not sync certificates from server "{0}".</value>
   </data>
   <data name="Sync_FailedTitle" xml:space="preserve">
     <value>Certificate sync failed</value>
-  </data>
-  <data name="Sync_HttpStatus" xml:space="preserve">
-    <value>HTTP status</value>
-  </data>
-  <data name="Sync_KeySourceNotReady" xml:space="preserve">
-    <value>The signing key source is not ready</value>
-  </data>
-  <data name="Sync_KeySourceNotReadyDetail" xml:space="preserve">
-    <value>The server's signing keys are not configured or loaded yet. Configure a key source on the server (certificate store, eToken or PFX file).</value>
   </data>
   <data name="Sync_RejectedMessage" xml:space="preserve">
     <value>Server "{0}" rejected the request, so certificates were not updated. Possible causes:
@@ -616,12 +655,6 @@ If you are sure it was revoked, you can remove the server: this computer deletes
   </data>
   <data name="Sync_RejectedTitle" xml:space="preserve">
     <value>The server rejected this client's credentials</value>
-  </data>
-  <data name="Sync_ServerError" xml:space="preserve">
-    <value>Server error</value>
-  </data>
-  <data name="Sync_ServerErrorDetail" xml:space="preserve">
-    <value>The server failed to handle the request; check the server log.</value>
   </data>
   <data name="Sync_ServerRemoved" xml:space="preserve">
     <value>Removed server "{0}" and unbound {1} certificate(s). Pair again to keep using it.</value>
@@ -643,9 +676,6 @@ If you are sure it was revoked, you can remove the server: this computer deletes
   </data>
   <data name="Sync_TechnicalDetail" xml:space="preserve">
     <value>Technical details</value>
-  </data>
-  <data name="Test_CannotConnect" xml:space="preserve">
-    <value>Cannot connect: {0}</value>
   </data>
   <data name="Test_CertGone" xml:space="preserve">
     <value>The server no longer has this certificate; click "Update certificates" to sync</value>
@@ -796,9 +826,6 @@ If you are sure it was revoked, you can remove the server: this computer deletes
   </data>
   <data name="X_PairedServers" xml:space="preserve">
     <value>Paired servers</value>
-  </data>
-  <data name="X_Pairing" xml:space="preserve">
-    <value>Pairing</value>
   </data>
   <data name="X_PathNote" xml:space="preserve">
     <value>The command starts with signtool and is resolved through the PATH of where it runs (e.g. Developer Command Prompt).</value>
